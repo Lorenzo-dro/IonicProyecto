@@ -1,0 +1,69 @@
+.card{
+  width: 100%;
+  min-width: 18rem;
+  height: 46rem;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  background-color: #7077A1;
+}
+.card-body{
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  color: white;
+}
+
+.card-text{
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  color: white;
+}
+
+.list-group{
+  margin-top: auto;
+}
+
+.boton {
+  background-color: #424769;
+  color: white;
+}
+
+.list-group-item {
+  background-color: #7077A1;
+  color: white;
+}
+
+.card-link:hover, .pointer:hover{
+  cursor: pointer;
+}
+
+.imagen{
+  height: 3vh;
+}
+
+.carousel-inner img{
+  height: 45vh;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.botones{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editar{
+  margin-right: auto;
+}
+
+.borrar{
+  margin-left: auto;
+}

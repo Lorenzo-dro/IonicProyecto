@@ -1,0 +1,112 @@
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="miModalLabel">
+        {{ editar ? title.value : 'New TV Show' }}</h5>
+      <button type="button"
+              class="btn-close" (click)="activeModal.dismiss()"
+              aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+      <form [formGroup]="formTvShow" (ngSubmit)="onSubmit()">
+        <div class="form-floating mb-3">
+          <input formControlName="title"
+                 type="text" class="form-control"
+                 id="title"
+                 placeholder="Title">
+          <label for="title">Title</label>
+        </div>
+        <div class="form-floating mb-3">
+          <input formControlName="year"
+                 type="number" class="form-control"
+                 id="year"
+                 placeholder="Year">
+          <label for="year">Year</label>
+        </div>
+        <div class="form-floating mb-3">
+          <input formControlName="episodes"
+                 type="number" class="form-control"
+                 id="episodes"
+                 placeholder="Episodes">
+          <label for="episodes">Episodes</label>
+        </div>
+
+        <h6 class="mt-4">Posters</h6>
+        <div formArrayName="posters">
+          @for (posterCtrl of posters.controls; track $index) {
+            <div class="d-flex align-items-center mb-2">
+              <input [formControlName]="$index" type="text" class="form-control" placeholder="Poster URL">
+              <button type="button" class="btn btn-danger btn-sm ms-2" (click)="deletePoster($index)">Remove</button>
+            </div>
+
+            @if (posterCtrl.value) {
+              <img [src]="posterCtrl.value" alt="Poster Preview"
+                   style="max-width: 100%; height: auto; margin-top: 10px;">
+            }
+          }
+          <button type="button" class="btn btn-success mt-3" (click)="addPoster()">Add Poster</button>
+        </div>
+
+        <div class="form-floating mb-3 mt-3">
+          <textarea formControlName="plot" rows="7" class="form-control" id="plot"></textarea>
+          <label for="plot">Plot</label>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input formControlName="newCategory"
+                 type="text" class="form-control"
+                 id="newCategory"
+                 placeholder="New Category">
+          <label for="newCategory">New Category</label>
+        </div>
+        <div class="form-floating mb-3">
+          <input formControlName="newCategoryImageUrl"
+                 type="text" class="form-control"
+                 id="newCategoryImageUrl"
+                 placeholder="New Category Image URL">
+          <label for="newCategoryImageUrl">New Category Image URL</label>
+        </div>
+
+        <!-- select genres -->
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-6">
+              <form [formGroup]="formTvShow">
+                <div formArrayName="categories">
+                  @for (category of categories.controls; track $index) {
+                    <div [formGroupName]="$index" class="form-floating">
+                      <div class="row">
+                        <div class="col-md-10">
+                          <select id="select" class="form-select" (change)="onCategoryChange($index)"
+                          formControlName="selectedCategory">
+                            <option [ngValue]="null" disabled>Selecciona una Categoria</option>
+                            @for (option of categoriaList; track option._id) {
+                              <option [ngValue]="option._id">{{option.name}}</option>
+                            }
+                          </select>
+                          <label for="select">Category</label>
+                        </div>
+
+                        <div class="col-md-2">
+                          <button type="button" class="btn btn-danger" (click)="deleteCategory($index)">Remove</button>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+                <div class="d-lex">
+                  <button type="button" class="btn btn-primary" (click)="addNewCategory()">Agregar Categoria</button>
+                </div>
+                <div class="d-flex">
+                  <button class="btn btn-primary" (click)="onSubmit()">Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

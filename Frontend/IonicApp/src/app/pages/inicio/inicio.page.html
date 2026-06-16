@@ -1,0 +1,50 @@
+<app-fab-buscar/>
+
+<ion-header>
+  <ion-toolbar color="#021526">
+
+    <div class="avatar-container">
+      <ion-avatar>
+        <ion-img src="/assets/images/avatar_4aa90fdeb864_128.jpg"></ion-img>
+      </ion-avatar>
+    </div>
+
+    <ion-buttons slot="end">
+      <ion-menu-toggle menu="idMenu">
+        <ion-button>
+          <ion-avatar>
+            <ion-img src="/assets/images/televisro.png"></ion-img>
+          </ion-avatar>
+        </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @for (serie of seriesVisibles; track serie._id) {
+    <ion-grid>
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="8">
+          <ion-card [routerLink]="['/tab', 'detalle', serie._id]">
+            <ion-card-header>
+              <ion-card-title>{{serie.title}}</ion-card-title>
+              <ion-card-subtitle>
+                @for (categoria of serie.categories; track $index) {
+                  <ion-chip>
+                    <ion-label>{{categoria.name}}</ion-label>
+                  </ion-chip>
+                }
+              </ion-card-subtitle>
+            </ion-card-header>
+            <ion-img [src]="serie.posters"></ion-img>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  }
+  <ion-infinite-scroll (ionInfinite)="loadData($event)">
+    <ion-infinite-scroll-content loadingSpinner="crescent" loadingText="Cargando 3 más...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

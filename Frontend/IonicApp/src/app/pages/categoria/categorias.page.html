@@ -1,0 +1,50 @@
+<app-fab-buscar/>
+<app-header/>
+
+<ion-content class="ion-padding">
+  <swiper-container [slidesPerView]="4.5">
+    @for (categoria of categorias; track $index) {
+      <swiper-slide>
+        <ion-avatar class="ion-avatar" [routerLink]="['/tab', 'categorias', categoria.name]">
+          <ion-img [src]="categoria.img"></ion-img>
+        </ion-avatar>
+        <ion-label>
+          <p class="ion-text-center">{{categoria.name}}</p>
+        </ion-label>
+      </swiper-slide>
+    }
+  </swiper-container>
+
+  <ion-title class="ion-text-center">
+    @if (categoryName) {
+      Categoría: {{categoryName}}
+    } @else {
+      Todas las Series
+    }</ion-title>
+
+  @for (serie of seriesVisibles; track serie._id) {
+    <ion-grid>
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="8">
+          <ion-card [routerLink]="['/tab', 'detalle', serie._id]">
+            <ion-card-header>
+              <ion-card-title>{{serie.title}}</ion-card-title>
+              <ion-card-subtitle>
+                @for (categoria of serie.categories; track $index) {
+                  <ion-chip>
+                    <ion-label>{{categoria.name}}</ion-label>
+                  </ion-chip>
+                }
+              </ion-card-subtitle>
+            </ion-card-header>
+            <ion-img [src]="serie.posters"></ion-img>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  }
+  <ion-infinite-scroll (ionInfinite)="loadData($event)">
+    <ion-infinite-scroll-content loadingSpinner="crescent" loadingText="Cargando 3 más...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

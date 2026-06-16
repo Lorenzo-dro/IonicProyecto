@@ -1,0 +1,25 @@
+ion-header ion-img{
+  height:12vmin;
+}
+
+ion-toolbar {
+  background-color: #FFDE7D;
+}
+
+ion-card {
+  background-color: #00B8A9;
+}
+
+ion-chip {
+  background-color: #F6416C;
+}
+
+ion-content {
+  --background: #F8F3D4 !important;
+}
+
+.avatar-container{
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
+}

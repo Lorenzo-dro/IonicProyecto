@@ -1,0 +1,81 @@
+<app-fab/>
+<app-header/>
+
+  <ion-content class="ion-padding">
+    @if (series) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{series.title}}</ion-card-title>
+          <swiper-container [pagination]="true" class="mySwiper">
+            @for (poster of series.posters; track $index) {
+              <swiper-slide>
+                <ion-img [src]="poster"></ion-img>
+              </swiper-slide>
+            }
+          </swiper-container>
+          <ion-card-subtitle>
+            @for (categoria of series.categories; track $index){
+              <ion-chip>
+                <ion-label>{{categoria.name}}</ion-label>
+              </ion-chip>
+            }
+          </ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-list>
+            <ion-item>
+              <ion-label>Número de capítulos</ion-label>
+              <ion-badge>{{series.episodes}}</ion-badge>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>Fecha de emisión</ion-label>
+              <ion-label class="ion-text-end">{{series.year}}</ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>Sinopsis</ion-label>
+              <ion-text class="sinopsis-text">{{series.plot}}</ion-text>
+            </ion-item>
+          </ion-list>
+
+          <ion-button expand="full" color="#F6416C" (click)="abrirModal()">Puntuar Serie</ion-button>
+        </ion-card-content>
+      </ion-card>
+    }
+  </ion-content>
+
+<ion-modal #modalPuntuar>
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Puntuar Serie</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarModal()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <form (submit)="enviarPuntuacion($event)">
+        <ion-item>
+          <ion-label position="floating">Email</ion-label>
+          <ion-input type="email" [(ngModel)]="correo" name="correo" placeholder="correoejemplo@correo.com"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Puntuación</ion-label>
+          <ion-range min="1" max="10" step="1" snaps="true" [(ngModel)]="puntuacion" name="puntuacion">
+            <ion-label slot="start">1</ion-label>
+            <ion-label slot="end">10</ion-label>
+          </ion-range>
+        </ion-item>
+
+        <ion-button expand="full" type="submit">Puntuar</ion-button>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>

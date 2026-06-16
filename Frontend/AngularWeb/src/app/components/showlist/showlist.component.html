@@ -1,0 +1,51 @@
+<div class="row">
+  @for (serie of tvShow; track serie._id) {
+    <div class="col-md-3 col-sm-6">
+      <div class="card mt-4">
+        <div id="carousel-{{serie._id}}" class="carousel slide" data-bs-ride="true">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img [src]="serie.posters[0]" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+              <img [src]="serie.posters[1]" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+              <img [src]="serie.posters[2]" class="d-block w-100" alt="...">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" [attr.data-bs-target]="'#carousel-' + serie._id" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" [attr.data-bs-target]="'#carousel-' + serie._id" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+        <div class="card-body">
+          <h5 class="card-title">{{serie.title}}</h5>
+          <p class="card-text">{{serie.plot}}</p>
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">Episodes: {{serie.episodes}}</li>
+          <li class="list-group-item">{{serie.year}}</li>
+          <li class="list-group-item">
+            @for (categoria of serie.categories; track $index) {
+              <button type="button" class="boton btn-light">{{categoria.name}}
+                <span class="badge">
+                  <img class="imagen" [src]="categoria.img">
+                </span>
+              </button>
+            }
+          </li>
+        </ul>
+        <div class="botones card-body">
+          <a class="editar text-light"><fa-icon [icon]="faPen" (click)="loadTvShow(serie)" class="pointer"></fa-icon> </a>
+          <a class="borrar text-light"><fa-icon [icon]="faTrashCan" (click)="deleteTvShow(serie)" class="pointer"></fa-icon> </a>
+        </div>
+      </div>
+    </div>
+  }
+</div>

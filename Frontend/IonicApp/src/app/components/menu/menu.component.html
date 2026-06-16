@@ -1,0 +1,14 @@
+<ion-menu side="end" menuId="idMenu" contentId="principal">
+  <ion-content>
+      @for (categoria of categorias; track $index){
+        <ion-list>
+          <ion-item [routerLink]="['/tab', 'categorias', categoria.name]">
+            <ion-avatar>
+              <ion-img [src]="categoria.img"></ion-img>
+            </ion-avatar>
+            <ion-label>{{categoria.name}}</ion-label>
+          </ion-item>
+        </ion-list>
+      }
+  </ion-content>
+</ion-menu>
